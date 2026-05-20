@@ -1,0 +1,98 @@
+﻿@page "/"
+@rendermode InteractiveServer
+
+<style>
+    .containerGrid {
+        display: grid;
+        grid-template-columns: auto auto auto;
+    }
+</style>
+
+<PageTitle>Home</PageTitle>
+
+<h1>Welcome to FizzBuzz ASP.NET Blazor!</h1>
+
+<p>Detta är bara en sketenkel test av att köra FizzBuzz i ASP.NET Blazor, med C#.</p>
+<br />
+
+
+<div class="containerGrid">
+    <div id="Counter1" style="text-align: right; font-size: 150px; color: red;">@Counter</div>
+        
+    <div style="text-align: center;">
+        <textarea id="FizzBuzz" rows="10" cols="20">@FizzBuzzTxt</textarea>
+        <p></p>
+        <button class="btn btn-primary" style="margin-right: 5px" @onclick="RunFizzBuzz">@RunFizzBuzzTxt</button>
+        <button class="btn btn-primary" @onclick="ClearFizzBuzz">Nollställ</button>
+
+        <div id="Test"></div>
+    </div>
+
+    <div id="Counter2" style="text-align: left; font-size: 150px; color: red;">@Counter</div>
+</div>
+
+
+@code {
+    private const string ConstFizzBuzzTxt = "Väntar på klick . . . ;)";
+    private const string ConstRunFizzBuzzTxt = "Kör FizzBuzz ";
+
+    private string FizzBuzzTxt = ConstFizzBuzzTxt;
+    private string RunFizzBuzzTxt = ConstRunFizzBuzzTxt + "!";
+    private string Counter = "";
+
+    private void RunFizzBuzz()
+    {
+        // ClearText();
+        // AddText('Nu kör vi FizzBuzz');
+        // DoCountdownAndFizzBuzz(500);
+        RunFizzBuzzTxt = ConstRunFizzBuzzTxt + "3";
+        FizzBuzzTxt = "Nu kör vi FizzBuzz";
+        Counter = "3";
+        DoCountdownAndFizzBuzz(500);
+    }
+
+    // private async Task DoCountdownAndFizzBuzzAsync(int ms)
+    private void DoCountdownAndFizzBuzz(int ms)
+    {
+        for (int i = 3; i >= 0; i--)
+        {
+            // Beep at 1000 Hz for 100 ms
+            Console.Beep(1000, 100);
+            Counter = i.ToString();
+            RunFizzBuzzTxt = ConstRunFizzBuzzTxt + Counter;
+            
+            Thread.Sleep(ms);
+            // https://learn.microsoft.com/en-us/dotnet/api/system.threading.thread.sleep?view=net-10.0
+            //
+            // StateHasChanged();
+            // await Task.Delay(ms);
+        }
+
+        // DisableButtons(true);
+        // SetCounterRed();
+        // DoBeep();
+        // const DoButton = true, dot = ' .';
+        //
+        // for (let i = 3; i >= 0; i--)
+        // {
+        //     DoBeep();
+        //     AddText(dot);
+        //     DoCounter(i, DoButton);
+        //     await Sleep(ms);
+        // }
+        // ClearText();
+        // DoFizzBuzz();
+    }
+
+    private void ClearFizzBuzz()
+    {
+        // ClearText();
+        // ClearCounter();
+        // DoBeep();
+        // DoBeep();
+        RunFizzBuzzTxt = ConstRunFizzBuzzTxt + "!";
+        FizzBuzzTxt = ConstFizzBuzzTxt;
+        Counter = "";
+    }
+
+}
